@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Маршрут: январь–февраль 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный, дружеский план поездки на двоих.
+   IDEA: папка путешественника: посадочные талоны и ваучер жилья в порядке маршрута.
+   PICTURE: большая карусель квартир в Москве с фото — главное, что надо выбрать.
+   COLOUR and TYPE: зимний синий #0d3b66, ледяной фон, белые талоны, красный акцент #d7263d; Onest.
+   LAYOUT: шапка с линией маршрута, хронология этапов, московский этап раскрыт каруселью. */
+:root{color-scheme:light dark;--bg:light-dark(#eaf2f8,#0a1724);--card:light-dark(#fff,#11263a);--ink:light-dark(#0b1d2e,#e7eef5);--mute:light-dark(#5a6b7b,#9db0c2);--line:light-dark(#d3dfea,#24405a);--blue:#0d3b66;--acc:#d7263d;--ok:light-dark(#0f7b52,#4fd19a);--link:light-dark(#0d3b66,#8cc3ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--blue);color:#fff}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.lead{color:#cfe0f0;margin:0;max-width:65ch}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:34px 0 0;position:relative}
+.route:before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;border-top:2px dashed #7fa6c9}
+.stop{position:relative;text-align:center}
+.dot{width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid var(--acc);margin:0 auto 8px}
+.stop b{display:block;font-size:18px}.stop span{color:#cfe0f0;font-size:13px}
+.sum{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:28px;padding-top:18px;border-top:1px solid #2e5a85}
+.sum div{font-size:13px;color:#cfe0f0}.sum b{display:block;font-size:26px;color:#fff;white-space:nowrap}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:19px;top:8px;bottom:8px;border-left:2px solid var(--line)}
+.step{position:relative;padding-left:56px;margin-bottom:22px}
+.ico{position:absolute;left:0;top:14px;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
+.ico svg{width:20px;height:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.when{font-size:14px;color:var(--mute);margin:0 0 4px}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+.times{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin:6px 0 10px}
+.t{font-size:30px;font-weight:800;line-height:1;white-space:nowrap}
+.t small{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:5px}
+.mid{text-align:center;font-size:13px;color:var(--mute);border-bottom:2px dotted var(--line);padding-bottom:4px}
+.segs{list-style:none;padding:0;margin:0 0 10px;font-size:14px;color:var(--mute)}
+.segs b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:12px}
+.price{font-size:22px;font-weight:800;white-space:nowrap}.price small{font-size:13px;font-weight:500;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tag{font-size:13px;padding:3px 9px;border-radius:6px;background:var(--bg);white-space:nowrap}
+.tag.good{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.tag.acc{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.btnl{font-weight:700;font-size:15px;white-space:nowrap}
+/* carousel */
+.car{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;max-height:520px;background:#0a1724}
+.ph img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.phw{position:relative}
+.pc{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 10px;border-radius:999px}
+.pn{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#0b1d2e;font-size:20px;cursor:pointer}
+.pn.l{left:10px}.pn.r{right:10px}
+.info{padding:16px 20px 18px}
+.info h3{font-size:22px;margin:0 0 4px;line-height:1.2}
+.sub{color:var(--mute);margin:0 0 10px;font-size:15px}
+.vote{display:flex;flex-wrap:wrap;gap:8px}
+.vote button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vote button[aria-pressed=true].y{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.vote button[aria-pressed=true].n{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.nav{display:flex;align-items:center;gap:10px;margin:12px 0 0}
+.nav .arr{font:inherit;font-size:22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
+.dots{display:flex;gap:6px;overflow-x:auto;flex:1;padding:4px 0}
+.dots button{flex:none;font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.dots button[aria-current=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dots button.y:after{content:" ♥";color:var(--ok)}
+.dots button.n{opacity:.5}
+.res{margin-top:14px;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px}
+.cp{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;margin-top:10px}
+button:focus-visible,a:focus-visible{outline:3px solid #7fa6c9;outline-offset:2px}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){.t{font-size:24px}.stop b{font-size:14px}.step{padding-left:0}.ico{display:none}.tl:before{display:none}}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Харбин → Москва → Уфа</h1>
+  <p class="lead">План поездки на январь–февраль 2027. Билеты выбраны, осталось выбрать квартиру в Москве — листай карусель ниже и отмечай, что нравится.</p>
+  <div class="route">
+    <div class="stop"><div class="dot"></div><b>Пхукет</b><span>пт 22.01</span></div>
+    <div class="stop"><div class="dot"></div><b>Харбин</b><span>23–29.01</span></div>
+    <div class="stop"><div class="dot"></div><b>Москва</b><span>29.01–6.02</span></div>
+    <div class="stop"><div class="dot"></div><b>Уфа</b><span>с 6.02</span></div>
+  </div>
+  <div class="sum">
+    <div>Перелёты<b>≈ $1 160</b></div>
+    <div>Харбин, 6 ночей<b>$302</b></div>
+    <div>Москва, 8 ночей<b id="msum">≈ ₽39 тыс.</b></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<ol class="tl">
+
+<li class="step"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+<div class="card">
+  <p class="when">Пятница 22.01 → суббота 23.01 · один</p>
+  <h2>Пхукет → Харбин</h2>
+  <div class="times"><div class="t">20:10<small>пт 22.01 · HKT</small></div><div class="mid">11 ч 35 мин<br>через Пекин</div><div class="t" style="text-align:right">08:45<small>сб 23.01 · HRB</small></div></div>
+  <ul class="segs"><li><b>CA556</b> Air China · Пхукет 20:10 → Пекин 02:35</li><li><b>CA1621</b> Air China · Пекин 06:40 → Харбин 08:45</li></ul>
+  <div class="tags"><span class="tag">Только рюкзак</span><span class="tag">Пересадка 4 ч в Пекине</span></div>
+  <div class="row"><div class="price">$279 <small>за 1 чел.</small></div><a class="btnl" target="_blank" rel="noopener" href="https://www.trip.com/flights/showfarefirst?dcity=hkt&acity=hrb&ddate=2027-01-22&triptype=ow&class=y&quantity=1&locale=ru-RU&curr=USD&midpolicyid=1%3AHKT-BJS%3ACA556%7C2%3ABJS-HRB%3ACA1621">Открыть на trip.com ↗</a></div>
+</div></li>
+
+<li class="step"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4h4a2 2 0 0 1 2 2v10h-7v-4h-4v4zm4-14v2h2V7zm4 0v2h2V7zm-4 4v2h2v-2zm4 0v2h2v-2zm6 2v2h2v-2z"/></svg></div>
+<div class="card">
+  <p class="when">23.01 → 29.01 · 6 ночей · вдвоём</p>
+  <h2>Харбин · Homeinn Plus, Xuefu Road</h2>
+  <p class="sub">Около 700 м пешком до Harbin Medical University (метро «Вторая больница HMU»). Оценка 9.8, кровать queen, бесплатная отмена.</p>
+  <div class="row"><div class="price">$302 <small>за 6 ночей · ≈ $50/ночь</small></div><a class="btnl" target="_blank" rel="noopener" href="https://www.trip.com/hotels/detail/?hotelId=125305575&checkIn=2027-01-23&checkOut=2027-01-29&adult=2&crn=1&curr=USD&locale=ru-RU">Открыть на trip.com ↗</a></div>
+  <p class="note">Рейс в Москву в 05:55 — выезжать из отеля около 03:30, такси до аэропорта ~40 мин.</p>
+</div></li>
+
+<li class="step"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+<div class="card">
+  <p class="when">Пятница 29.01 · вдвоём с Полиной</p>
+  <h2>Харбин → Москва</h2>
+  <div class="times"><div class="t">05:55<small>HRB</small></div><div class="mid">15 ч 45 мин<br>через Екатеринбург</div><div class="t" style="text-align:right">16:40<small>DME · Домодедово</small></div></div>
+  <ul class="segs"><li><b>U6756</b> Уральские авиалинии · Харбин 05:55 → Екатеринбург 09:40</li><li><b>U6268</b> Уральские авиалинии · Екатеринбург 16:00 → Москва 16:40</li></ul>
+  <div class="tags"><span class="tag good">Багаж 23 кг включён</span><span class="tag">Пересадка 6 ч 20 мин</span></div>
+  <div class="row"><div class="price">≈ $621 <small>за двоих</small></div><a class="btnl" target="_blank" rel="noopener" href="https://www.trip.com/flights/showfarefirst?dcity=hrb&acity=mow&ddate=2027-01-29&triptype=ow&class=y&quantity=2&locale=ru-RU&curr=USD&midpolicyid=1%3AHRB-SVX%3AU6756%7C2%3ASVX-MOW%3AU6268">Открыть на trip.com ↗</a></div>
+</div></li>
+
+<li class="step" id="moscow"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v10h6v-6h2v6h6V11h3z"/></svg></div>
+<div>
+  <div class="card" style="margin-bottom:14px">
+    <p class="when">29.01 → 06.02 · 8 ночей · вдвоём</p>
+    <h2>Москва · выбираем квартиру</h2>
+    <p class="sub" style="margin:0">Все варианты — отдельные квартиры со своим душем, на востоке внутри ТТК (Курская, Таганка, Чистые пруды, Сухаревская). Цены с Островка за все 8 ночей. Отмечай «Нравится» или «Нет» — внизу соберётся итог, его можно скопировать и прислать.</p>
+  </div>
+  <div class="car" id="car">
+    <div class="track" id="track" tabindex="0" aria-label="Квартиры в Москве"></div>
+    <div class="nav"><button class="arr" id="prev" aria-label="Предыдущая квартира">←</button><div class="dots" id="dots"></div><button class="arr" id="next" aria-label="Следующая квартира">→</button></div>
+    <div class="res"><div id="res">Пока ничего не отмечено.</div><button class="cp" id="copy">Скопировать выбор</button> <span id="st" style="font-size:14px;color:var(--mute)"></span></div>
+  </div>
+</div></li>
+
+<li class="step"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+<div class="card">
+  <p class="when">Суббота 06.02 · вдвоём</p>
+  <h2>Москва → Уфа</h2>
+  <div class="times"><div class="t">09:40<small>SVO · Шереметьево</small></div><div class="mid">2 ч 10 мин<br>прямой</div><div class="t" style="text-align:right">13:50<small>UFA</small></div></div>
+  <ul class="segs"><li><b>N4065</b> Nordwind · Шереметьево B</li></ul>
+  <div class="tags"><span class="tag good">Тариф с багажом</span></div>
+  <div class="row"><div class="price">≈ $260 <small>за двоих, с багажом</small></div><a class="btnl" target="_blank" rel="noopener" href="https://www.trip.com/flights/showfarefirst?dcity=mow&acity=ufa&ddate=2027-02-06&triptype=ow&class=y&quantity=2&locale=ru-RU&curr=USD&midpolicyid=1%3AMOW-UFA%3AN4065">Открыть на trip.com ↗</a></div>
+  <p class="note">При покупке выбрать тариф с зарегистрированным багажом: самый дешёвый тариф (~$223 за двоих) идёт только с ручной кладью. Запасной вариант с багажом — Utair UT363, Внуково 21:05 → Уфа 01:15, ~$286 за двоих.</p>
+</div></li>
+
+</ol>
+<p class="note" style="margin-top:6px">Казахстан (с 14.02) — в отдельном плане. Цены проверены 8–9 декабря 2026 и могут меняться.</p>
+</div></main>
+<footer class="band"><div class="wrap">Фото и цены квартир — с ostrovok.ru, билеты и отель в Харбине — с trip.com.</div></footer>
+
+<script>
+{
+const C='https://cdn.ostrovok.ru/t/1024x768/';
+const OS=p=>'https://ostrovok.ru/hotel/russia/moscow/'+p+'/?dates=29.01.2027-06.02.2027&guests=2';
+const A=[
+{id:'kursky',name:'Студия у Курского вокзала',sub:'Чкаловская — 240 м · 30 м² · студия',score:'10',rub:39407,tags:[['Предварительный выбор','acc'],['Ближе всех к метро','good']],url:OS('mid13315478/studiya_u_kurskogo_vokzala_flat'),ph:'1f/49/1f49693503af0b9ee0bb266d7857266f5097e32f f7/18/f718c81f624378b172d69bfec27f3b9e00fd0d07 24/42/2442286a0f48fb9ace4b74af8902f72249eafd7a c2/23/c22322e9b1013629339443137e35452c81cedc3e 4b/f2/4bf2ec390f040086cc501b846dc7416a22cad1c4 9b/aa/9baaf6a9b6632f1edcec07f1cafce7b3f2556656 8d/00/8d000bf3c5ec6d09ba3dae4cc7c5eebd06e980fd'},
+{id:'kazakova',name:'Студия Smart Host, ул. Казакова 7',sub:'Курская — 540 м · 30 м² · студия',score:'10',rub:43493,tags:[['Без бесплатной отмены']],url:OS('mid13657959/studiya_smart_host_na_kazakova_7_flat'),ph:'f8/94/f894a16ec1f88557aede8f4db6b516dcf9aaa521 e6/d6/e6d67cf5154a32a8bdc84b5e469ece7fca5ae809 3a/8e/3a8e96a4881b152a4f12bb53c6db4b94e8e57453 32/d1/32d19e19f3d737d1263378774514236654a3c4f0 c2/5e/c25ec2ba2e19d6534746570fc08c37e268e48ccc c1/60/c160719c77f80a6f848cb14ee5cb61ede3520220 91/73/917319aa26d4f62daf41f6bcf2f9ea0d3be9ee6c'},
+{id:'taganka',name:'Svobodna — квартира у Таганки',sub:'Таганская — 330 м · 55 м²',score:'9.0',rub:54149,tags:[['Просторная'],['Бесплатная отмена','good']],url:OS('mid8583563/kvartirasvobodna_modnaya_kvartira_ryadom_s_tagankoj'),ph:'9d/a2/9da2b6a65f3a387b7e0c5524974aa6c7408a7ecc d4/a5/d4a5a4d9111fce602ee06a752a16981a4166af47 5d/2d/5d2deac37623fb658059b62ccf720eaded4e9844 8f/05/8f058d3b7b5b7eb6b14e6e8f294af16be3367f99 26/8d/268d98527f2c51a0ff330e8bcedf9357e7651936 59/54/59548fd0a60357a1b3a2b80875d99ee05476ff74 4e/e4/4ee4623154d142a2c316ba8b6eec19c3a21fe07b 59/8c/598c607a9a9374aa00827d716da6f2d443cdce92'},
+{id:'kurskaya',name:'Svobodna — уютная квартира на Курской',sub:'Чкаловская — 740 м · 56 м²',score:'9.4',rub:54054,tags:[['Просторная']],url:OS('mid8584647/kvartirasvobodna_uyutnaya_kvartira_na_kurskoj'),ph:'ae/b9/aeb9502743f19b2753577f16615d65fc9620728d eb/c5/ebc5e9d89617eb5c17281b64a309b7b013742cd4 88/95/88956197033c4c7f80da9d29928048ce473663cf 5e/f0/5ef03cb7affc46a24c044f914617a11712852723 b0/a7/b0a71611ee4844c34506a08c277943f5ce5b6605 c8/0a/c80ad328a9924504e4c452631043043dafac171d 09/80/098026b6f4e7ec98200fae80849b02e3667245c7'},
+{id:'daev',name:'Квартира, Даев переулок 12/16',sub:'Сухаревская — 380 м · 35 м²',score:'8.7',rub:40603,tags:[['Внутри Садового кольца']],url:OS('mid13656881/na_ulitse_daev_pereulok_dom_1216_flat'),ph:'17/f0/17f0df552fc40866101f815345f354aa4c699756 3a/d8/3ad8f79cc35d8c9b894a1b342825b4b542f60958 e0/09/e0097e227a2b06d50d9fb489feb790b44225fc3a 9d/88/9d8867e47e699036b5222529df71b4db97786f37 c7/af/c7afd5c18479d246def7a6cbc868afcf6fa1ef00 64/56/6456c8cab9a75ab714e69e27f32cd6a68186db67 11/33/11339b58c1ebd6a18042924eaeb82dfb33c9b3b8'},
+{id:'mayak',name:'Svobodna, переулок Маяковского',sub:'Марксистская — 280 м · 34 м²',score:'8.2',rub:44643,tags:[],url:OS('mid8875132/kvartira_svobodna_pereulok_mayakovskogo_apartments'),ph:'f3/54/f354315ba32d5af9fd6e7a74fa71db8374dc1e38 fb/49/fb49a855d4967d60795449b885a9eec3abdb207d ff/20/ff20b1d62e3cc2e7d0930a4f19dc5d46be40d4dc df/70/df7017a7f7a81c629f0f52fd946fd2b86601c56d da/b5/dab5f17b1b7c834805ad7b5bdc5164549df51f89 a3/ea/a3ea5232e69e80d5a41007d5372129415ac89fbd 30/be/30beecce72116b0aa558932292f50430731d21b5'},
+{id:'pokrovka',name:'Norke Pokrovka Apartments',sub:'Чистые пруды — 630 м · Покровка',score:'8.1',rub:34742,tags:[['Самый дешёвый','good']],url:OS('mid13098301/norke_pokrovka_apartments'),ph:'f6/90/f690050193fb799b92f96a6aa00805b3b5725e7a 43/54/43543290cb427333c4b157f11a49b2c48bf82f45 cf/f6/cff6cef3163ea5ffe60cdc896734a010992eb22e d3/74/d3748e86e3b50be0bc25e10d9ec842bf1f152525 ee/47/ee4774853166b2864ab21c22b0f7f92069693f2a 29/e3/29e3fca4ad28b5820a033803857d1e9c9e72b0ca 95/9d/959dc41ceea94e3bf456e2b176e129030cb6d803'}
+];
+const rub=n=>'₽'+n.toLocaleString('ru-RU');
+let votes={};try{votes=JSON.parse(localStorage.getItem('mskVotes')||'{}')}catch(e){}
+const track=document.getElementById('track'),dots=document.getElementById('dots');
+track.innerHTML=A.map((a,i)=>{const ph=a.ph.split(' ');return '<article class="slide" id="s-'+a.id+'" aria-label="'+(i+1)+' из '+A.length+'"><div class="phw"><div class="ph">'+ph.map((p,j)=>'<img loading="'+(i<2&&j<2?'eager':'lazy')+'" src="'+C+'extranet/'+p+'.JPEG" alt="'+a.name+', фото '+(j+1)+'">').join('')+'</div><button class="pn l" aria-label="Предыдущее фото">‹</button><button class="pn r" aria-label="Следующее фото">›</button><span class="pc">'+ph.length+' фото</span></div><div class="info"><h3>'+a.name+'</h3><p class="sub">'+a.sub+' · оценка <b>'+a.score+'</b></p><div class="tags">'+a.tags.map(t=>'<span class="tag '+(t[1]||'')+'">'+t[0]+'</span>').join('')+'</div><div class="row" style="margin-bottom:12px"><div class="price">'+rub(a.rub)+' <small>8 ночей · '+rub(Math.round(a.rub/8))+'/ночь</small></div><a class="btnl" target="_blank" rel="noopener" href="'+a.url+'">Открыть на Островке ↗</a></div><div class="vote"><button class="y" data-v="y" data-id="'+a.id+'">♥ Нравится</button><button class="n" data-v="n" data-id="'+a.id+'">✕ Нет</button></div></div></article>'}).join('');
+dots.innerHTML=A.map((a,i)=>'<button data-i="'+i+'">'+(i+1)+'. '+a.name.split(/[,—]/)[0].trim()+'</button>').join('');
+let cur=0;
+const go=i=>{cur=(i+A.length)%A.length;track.scrollTo({left:track.children[cur].offsetLeft-track.offsetLeft});mark()};
+const mark=()=>{[...dots.children].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);b.className=votes[A[i].id]||''});dots.children[cur].scrollIntoView({block:'nearest',inline:'nearest'})};
+track.addEventListener('scroll',()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur&&i>=0&&i<A.length){cur=i;mark()}},{passive:true});
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+track.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+track.addEventListener('click',e=>{const p=e.target.closest('.pn');if(p){const ph=p.parentElement.querySelector('.ph');ph.scrollBy({left:(p.classList.contains('l')?-1:1)*ph.clientWidth,behavior:'smooth'});return}
+  const v=e.target.closest('[data-v]');if(!v)return;const id=v.dataset.id;votes[id]=votes[id]===v.dataset.v?undefined:v.dataset.v;if(!votes[id])delete votes[id];try{localStorage.setItem('mskVotes',JSON.stringify(votes))}catch(_){}render()});
+function render(){
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',votes[b.dataset.id]===b.dataset.v));
+  const yes=A.filter(a=>votes[a.id]==='y'),no=A.filter(a=>votes[a.id]==='n');
+  const el=document.getElementById('res');
+  if(!yes.length&&!no.length){el.textContent='Пока ничего не отмечено.'}else{el.innerHTML=(yes.length?'<b>Нравится:</b> '+yes.map(a=>a.name+' ('+rub(a.rub)+')').join('; '):'')+(no.length?'<br><span style="color:var(--mute)">Не нравится: '+no.map(a=>a.name).join('; ')+'</span>':'')}
+  const best=yes.length?Math.min(...yes.map(a=>a.rub)):39407;document.getElementById('msum').textContent='≈ '+rub(best);
+  mark();
+}
+document.getElementById('copy').onclick=async()=>{const yes=A.filter(a=>votes[a.id]==='y'),no=A.filter(a=>votes[a.id]==='n');const t='Квартира в Москве (29.01–06.02)\nНравится:\n'+(yes.map(a=>'• '+a.name+' — '+rub(a.rub)+'\n  '+a.url).join('\n')||'—')+(no.length?'\nНе нравится: '+no.map(a=>a.name).join('; '):'');const st=document.getElementById('st');try{await navigator.clipboard.writeText(t);st.textContent='Скопировано — отправь в чат'}catch(e){st.textContent='Не удалось скопировать'}};
+render();
+}
+</script>
+</body>
+</html>
